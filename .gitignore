@@ -1,5 +1,4 @@
-_site
-.sass-cache
-.jekyll-cache
-.jekyll-metadata
-vendor
+/.astro/
+/dist/
+/node_modules/
+/photos/originals/

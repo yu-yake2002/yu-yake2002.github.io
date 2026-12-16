@@ -1,0 +1,154 @@
+---
+import { Image } from 'astro:assets';
+import nvboardControls from '../assets/nvboard-controls.webp';
+import xsaiArchitecture from '../assets/xsai-architecture.webp';
+import DiffTestDiagram from '../components/DiffTestDiagram.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const imageSizes = '(min-width: 73rem) 36rem, (min-width: 54rem) 50vw, calc(100vw - 5rem)';
+const projects = [
+  {
+    id: 'xsai',
+    name: 'XSAI',
+    repository: 'https://github.com/OpenXiangShan/XSAI',
+    description: 'XSAI is an open-source RISC-V processor based on XiangShan Kunminghu V2 with support for the Attached Matrix Extension (AME).',
+    contribution: `I am a code owner for XSAI’s processor RTL, DiffTest integration, and CI. I implemented
+      core-side AME support for instruction decoding, command dispatch, and synchronization.
+      I enabled matrix verification in XSAI’s FPGA configurations. I develop and maintain XSAI’s
+      CI workflows for pull request checks, emulator testing, and functional and performance regressions.`,
+    caption: 'XSAI architecture by OpenXiangShan · CC BY 4.0',
+    image: {
+      src: xsaiArchitecture,
+      alt: 'XSAI block diagram showing the processor core, memory hierarchy, and CUTE matrix accelerator',
+      widths: [640, 960, 1280, 2140],
+      quality: 90,
+    },
+  },
+  {
+    id: 'difftest',
+    name: 'DiffTest',
+    repository: 'https://github.com/OpenXiangShan/difftest',
+    description: 'DiffTest is an open-source framework that verifies RISC-V processor designs against a reference model as both run the same workload.',
+    contribution: `I extended DiffTest to verify asynchronous matrix instructions in XSAI. A software reorder
+      buffer matches instruction commits with results that arrive later, allowing DiffTest to check
+      them against the reference model.`,
+    caption: 'Differential testing for asynchronous matrix instructions',
+    diagram: DiffTestDiagram,
+  },
+  {
+    id: 'nvboard',
+    name: 'NVBoard',
+    repository: 'https://github.com/NJU-ProjectN/nvboard',
+    description: `NVBoard (NJU Virtual Board) is an open-source virtual FPGA development board for Verilator.
+      It lets users interact with simulated digital designs through switches, LEDs, seven-segment displays, and VGA output.`,
+    contribution: 'I was one of NVBoard’s early developers during my undergraduate studies.',
+    caption: 'NVBoard control panel',
+    image: {
+      src: nvboardControls,
+      alt: 'NVBoard’s virtual seven-segment display, directional buttons, LEDs, and switches',
+      widths: [360, 480, 640],
+    },
+  },
+];
+---
+
+<SiteLayout title="Projects">
+  <nav class="project-index" aria-label="Projects on this page">
+    {projects.map(({ id, name }) => <a href={`#${id}`}>{name}</a>)}
+  </nav>
+
+  {projects.map(({ id, name, description, contribution, repository, caption, image, diagram: Diagram }) => (
+    <article id={id} class="project-card" aria-labelledby={`${id}-title`}>
+      <div class="project-content">
+        <div>
+          <h2 id={`${id}-title`}>{name}</h2>
+          <p>{description}</p>
+          <p class="project-role">{contribution}</p>
+        </div>
+
+        <figure class="project-figure">
+          {image && <Image {...image} sizes={imageSizes} />}
+          {Diagram && <Diagram />}
+          <figcaption>{caption}</figcaption>
+        </figure>
+      </div>
+
+      <footer>
+        <a href={repository}>{name} on GitHub</a>
+      </footer>
+    </article>
+  ))}
+</SiteLayout>
+
+<style>
+  .project-index {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.25rem;
+    margin-top: 1rem;
+  }
+
+  .project-card {
+    box-sizing: border-box;
+    max-width: 70rem;
+    margin: 1.75rem auto 0;
+    padding: clamp(1.25rem, 5vw, 2rem);
+    border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    border-radius: 0.875rem;
+    text-align: left;
+  }
+
+  .project-content {
+    display: grid;
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .project-figure {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .project-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.375rem;
+  }
+
+  .project-figure figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  @media (min-width: 54rem) {
+    .project-content {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    }
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 650;
+  }
+
+  p {
+    max-width: 65ch;
+    margin: 0.75rem 0 0;
+    line-height: 1.65;
+  }
+
+  .project-role {
+    margin-top: 1rem;
+    font-weight: 550;
+  }
+
+  .project-card footer {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    font-weight: 600;
+  }
+</style>

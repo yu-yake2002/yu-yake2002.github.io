@@ -1,0 +1,63 @@
+---
+import talks from '../data/talks.json';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+---
+
+<SiteLayout title="Talks">
+  <ol class="talks" role="list">
+    {talks.map(({ title, event, date, summary, links }) => (
+      <li>
+        <h2>{title}</h2>
+        <p class="talk-meta">
+          {event} <span aria-hidden="true">·</span> <time datetime={date}>{dateFormat.format(new Date(date))}</time>
+        </p>
+        <p>{summary}</p>
+        <div class="talk-links">
+          {links.map(({ href, label }) => <a href={href}>{label}</a>)}
+        </div>
+      </li>
+    ))}
+  </ol>
+</SiteLayout>
+
+<style>
+  .talks {
+    max-width: 46rem;
+    margin: 1.75rem auto 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+  }
+
+  li {
+    padding: 1.25rem 0;
+    border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 650;
+  }
+
+  p {
+    margin: 0.5rem 0;
+    line-height: 1.6;
+  }
+
+  .talk-meta {
+    font-size: 0.9rem;
+  }
+
+  .talk-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+
+  .talk-links a {
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,43 @@
+---
+interface Props {
+  name: string;
+  description: string;
+  start: string;
+  end?: string;
+  role?: string;
+  startLabel?: string;
+}
+
+const { name, description, start, end, role, startLabel = 'Started' } = Astro.props;
+const showStartYear = !end || start.slice(0, 4) !== end.slice(0, 4);
+
+function formatMonth(value: string, includeYear = true) {
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'long',
+    year: includeYear ? 'numeric' : undefined,
+    timeZone: 'UTC',
+  }).format(new Date(`${value}-01T00:00:00Z`));
+}
+---
+
+<dt>{name}</dt>
+<dd>
+  <p class="entry-meta">
+    {role && `${role} · `}
+    {!end && `${startLabel} `}
+    <time datetime={start}>{formatMonth(start, showStartYear)}</time>{end && (
+      <>–<time datetime={end}>{formatMonth(end)}</time></>
+    )}
+  </p>
+  <p>{description}</p>
+</dd>
+
+<style>
+  p {
+    margin: 0;
+  }
+
+  .entry-meta {
+    font-size: 0.875rem;
+  }
+</style>

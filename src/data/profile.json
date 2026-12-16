@@ -1,0 +1,46 @@
+{
+  "name": "Jiru Sun",
+  "experience": [
+    {
+      "name": "Beijing Open Source Chip Research Institute",
+      "role": "Intern",
+      "start": "2023-10",
+      "description": "Led early XSAI development and contributed to XiangShan’s processor design, verification, and performance analysis. Helped maintain OpenXiangShan and mentored interns."
+    },
+    {
+      "name": "NVIDIA",
+      "role": "Compute Architecture Intern",
+      "start": "2023-02",
+      "end": "2023-08",
+      "description": "Contributed to DLSim and modeled deep learning workloads to inform GPU architecture decisions."
+    }
+  ],
+  "education": [
+    {
+      "name": "Institute of Computing Technology, Chinese Academy of Sciences",
+      "start": "2024-09",
+      "startLabel": "Graduate studies began",
+      "description": "Ph.D. track in computer architecture"
+    },
+    {
+      "name": "Nanjing University",
+      "start": "2020-09",
+      "end": "2024-06",
+      "description": "B.S. in Computer Science and Technology · Outstanding Graduate (2024)"
+    }
+  ],
+  "honors": [
+    {
+      "name": "Second Prize (Team Competition), Loongson Cup (National Student Computer System Capability Challenge)",
+      "year": 2022
+    },
+    {
+      "name": "Ministry of Education–Huawei “Intelligent Base” Future Star",
+      "year": 2022
+    },
+    {
+      "name": "Outstanding Student, Nanjing University",
+      "year": 2022
+    }
+  ]
+}

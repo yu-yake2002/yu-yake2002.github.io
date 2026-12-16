@@ -1,0 +1,154 @@
+---
+import portrait from '../assets/jiru-sun-portrait.webp';
+import ProfileEntry from '../components/ProfileEntry.astro';
+import profile from '../data/profile.json';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout>
+  <div class="intro" slot="heading">
+    <img
+      class="portrait"
+      src={portrait.src}
+      width={portrait.width}
+      height={portrait.height}
+      alt={`${profile.name} holding a camera at night`}
+    />
+    <div>
+      <h1>{profile.name}</h1>
+      <p class="summary">
+        RISC-V design and verification, focused on matrix extensions.
+      </p>
+    </div>
+  </div>
+
+  <div class="profile">
+    <section>
+      <h2>Experience</h2>
+      <dl>
+        {profile.experience.map((entry) => <ProfileEntry {...entry} />)}
+      </dl>
+    </section>
+
+    <section>
+      <h2>Selected Projects</h2>
+      <dl>
+        <dt><a href="/projects/#xsai">XSAI</a></dt>
+        <dd>Processor RTL, DiffTest integration, and CI</dd>
+        <dt><a href="/projects/#difftest">DiffTest</a></dt>
+        <dd>Differential testing for asynchronous matrix instructions</dd>
+        <dt><a href="/projects/#nvboard">NVBoard</a></dt>
+        <dd>Early developer of a virtual FPGA board for Verilator</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <dl>
+        {profile.education.map((entry) => <ProfileEntry {...entry} />)}
+      </dl>
+    </section>
+
+    <section>
+      <h2>Honors &amp; Awards</h2>
+      <ul class="honors" role="list">
+        {profile.honors.map(({ name, year }) => (
+          <li>
+            <span>{name}</span>
+            <time datetime={String(year)}>{year}</time>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</SiteLayout>
+
+<style>
+  .intro,
+  .profile {
+    max-width: 44rem;
+    margin-inline: auto;
+    text-align: left;
+  }
+
+  .intro {
+    display: grid;
+    grid-template-columns: clamp(4.5rem, 25vw, 10rem) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(0.75rem, 3.75vw, 1.5rem);
+    margin-bottom: 1.75rem;
+  }
+
+  .portrait {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+  }
+
+  .intro h1 {
+    font-size: clamp(1.75rem, 7vw, 4rem);
+    line-height: 1.1;
+  }
+
+  .summary {
+    margin: 0.5rem 0 0;
+    line-height: 1.6;
+  }
+
+  .profile {
+    line-height: 1.6;
+  }
+
+  section {
+    display: grid;
+    gap: 0.5rem 1.5rem;
+    padding: 1rem 0;
+    border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  }
+
+  @media (min-width: 40rem) {
+    section {
+      grid-template-columns: 10rem minmax(0, 1fr);
+    }
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 650;
+  }
+
+  section p,
+  dl,
+  dl :global(dd) {
+    margin: 0;
+  }
+
+  dl :global(dt) {
+    font-weight: 600;
+  }
+
+  dl :global(dd + dt) {
+    margin-top: 0.75rem;
+  }
+
+  .honors {
+    display: grid;
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .honors li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.75rem;
+  }
+
+  .honors time {
+    font-variant-numeric: tabular-nums;
+  }
+
+</style>

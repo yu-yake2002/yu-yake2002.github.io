@@ -1,0 +1,42 @@
+[
+  {
+    "title": "XSAI Development Workflow",
+    "event": "XiangShan Ruyi Developer Conference at RISC-V Summit China 2026",
+    "date": "2026-10-20",
+    "summary": "I presented how we develop XSAI on top of XiangShan, the AI infrastructure behind it, and an FPGA cloud demonstration of LLM inference with OpenRUYI.",
+    "links": [
+      {
+        "href": "https://tutorial.xiangshan.cc/rvsc26/#agenda",
+        "label": "Event agenda"
+      }
+    ]
+  },
+  {
+    "title": "XSAI: From XiangShan to an AI-Ready CPU",
+    "event": "XiangShan Tutorial at ISCA ’26",
+    "date": "2026-06-28",
+    "summary": "I prepared the full XSAI slide deck for this tutorial. It covers the design goals, target workloads, processor architecture, verification and performance tools, and project roadmap.",
+    "links": [
+      {
+        "href": "https://tutorial.xiangshan.cc/isca26/slides/XSAI.pdf",
+        "label": "Slides (PDF)"
+      }
+    ]
+  },
+  {
+    "title": "XSAI: Hardware Support for Modern LLM Kernels in a CPU Paradigm",
+    "event": "AI Forum at RISC-V Summit China 2025",
+    "date": "2025-07-18",
+    "summary": "I presented how XSAI supports modern LLM kernels, including its high-bandwidth L2 cache and asynchronous matrix execution.",
+    "links": [
+      {
+        "href": "https://talks-pubs.xiangshan.cc/slides/20250716%260718-RVSC-XSAI%EF%BC%9A%E4%BB%A5CPU%E7%9A%84%E7%BC%96%E7%A8%8B%E8%8C%83%E5%BC%8F%E6%94%AF%E6%8C%81%E7%8E%B0%E4%BB%A3LLM%E6%A0%B8%E5%87%BD%E6%95%B0.pdf",
+        "label": "Slides (PDF)"
+      },
+      {
+        "href": "https://www.bilibili.com/video/BV1zH4XzAEy7/",
+        "label": "Recording (Chinese)"
+      }
+    ]
+  }
+]
