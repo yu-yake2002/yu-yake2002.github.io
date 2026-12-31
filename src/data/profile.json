@@ -5,7 +5,7 @@
       "name": "Beijing Open Source Chip Research Institute",
       "role": "Intern",
       "start": "2023-10",
-      "description": "Led early XSAI development and contributed to XiangShan’s processor design, verification, and performance analysis. Helped maintain OpenXiangShan and mentored interns."
+      "description": "Led early development of XSAI, covering processor design, verification, and performance analysis. Participated in the development of XiangShan Kunminghu V2. Helped maintain OpenXiangShan and mentored interns."
     },
     {
       "name": "NVIDIA",
@@ -20,13 +20,16 @@
       "name": "Institute of Computing Technology, Chinese Academy of Sciences",
       "start": "2024-09",
       "startLabel": "Graduate studies began",
-      "description": "Ph.D. track in computer architecture"
+      "description": [
+        "Ph.D. student, advised by Ninghui Sun and Yungang Bao (2026–Present)",
+        "Master's student, advised by Yungang Bao (2024–2026)"
+      ]
     },
     {
       "name": "Nanjing University",
       "start": "2020-09",
       "end": "2024-06",
-      "description": "B.S. in Computer Science and Technology · Outstanding Graduate (2024)"
+      "description": ["B.S. in Computer Science and Technology · Outstanding Graduate (2024)"]
     }
   ],
   "honors": [
