@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import nvboardControls from '../assets/nvboard-controls.webp';
 import xsaiArchitecture from '../assets/xsai-architecture.webp';
+import ysyxProcessor from '../assets/ysyx-processor.webp';
 import DiffTestDiagram from '../components/DiffTestDiagram.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 
@@ -10,12 +11,11 @@ const projects = [
   {
     id: 'xsai',
     name: 'XSAI',
-    repository: 'https://github.com/OpenXiangShan/XSAI',
+    links: [{ label: 'XSAI on GitHub', href: 'https://github.com/OpenXiangShan/XSAI' }],
     description: 'XSAI is an open-source RISC-V processor based on XiangShan Kunminghu V2 with support for the Attached Matrix Extension (AME).',
-    contribution: `I am a code owner for XSAI’s processor RTL, DiffTest integration, and CI. I implemented
-      core-side AME support for instruction decoding, command dispatch, and synchronization.
-      I enabled matrix verification in XSAI’s FPGA configurations. I develop and maintain XSAI’s
-      CI workflows for pull request checks, emulator testing, and functional and performance regressions.`,
+    contribution: `I’m a code owner for XSAI’s processor RTL, DiffTest integration, and CI. I implemented
+      core-side AME support, enabled matrix verification on FPGA, and integrated CUTE-Test into CI
+      to run matrix workloads in parallel. I also develop XSAI’s coding-agent harness for RTL simulation and debugging.`,
     caption: 'XSAI architecture by OpenXiangShan · CC BY 4.0',
     image: {
       src: xsaiArchitecture,
@@ -27,7 +27,7 @@ const projects = [
   {
     id: 'difftest',
     name: 'DiffTest',
-    repository: 'https://github.com/OpenXiangShan/difftest',
+    links: [{ label: 'DiffTest on GitHub', href: 'https://github.com/OpenXiangShan/difftest' }],
     description: 'DiffTest is an open-source framework that verifies RISC-V processor designs against a reference model as both run the same workload.',
     contribution: `I extended DiffTest to verify asynchronous matrix instructions in XSAI. A software reorder
       buffer matches instruction commits with results that arrive later, allowing DiffTest to check
@@ -38,7 +38,7 @@ const projects = [
   {
     id: 'nvboard',
     name: 'NVBoard',
-    repository: 'https://github.com/NJU-ProjectN/nvboard',
+    links: [{ label: 'NVBoard on GitHub', href: 'https://github.com/NJU-ProjectN/nvboard' }],
     description: `NVBoard (NJU Virtual Board) is an open-source virtual FPGA development board for Verilator.
       It lets users interact with simulated digital designs through switches, LEDs, seven-segment displays, and VGA output.`,
     contribution: 'I was one of NVBoard’s early developers during my undergraduate studies.',
@@ -49,6 +49,28 @@ const projects = [
       widths: [360, 480, 640],
     },
   },
+  {
+    id: 'ysyx',
+    name: 'One Student One Chip (一生一芯)',
+    description: 'A hands-on program in computer systems and RISC-V processor design.',
+    contribution: `My five-stage, 64-bit RISC-V processor was taped out and fabricated through the program.
+      I implemented the design in Verilog and built a differential testing environment to verify it.
+      The processor can run RT-Thread. I passed the program’s assessment.`,
+    caption: 'The fabricated processor mounted on its circuit board',
+    image: {
+      src: ysyxProcessor,
+      alt: 'Close-up of a packaged processor marked 一生一芯, surrounded by circuit board traces',
+      widths: [480, 768, 1152, 1440],
+    },
+    links: [
+      { label: 'Processor source on GitHub', href: 'https://github.com/yu-yake2002/yuyake-OSCPU' },
+      { label: 'Program overview', href: 'https://ysyx.oscc.cc/en/project/intro.html' },
+      {
+        label: 'List of students who passed the assessment',
+        href: 'https://fa45epzd9c7.feishu.cn/wiki/GXzwwbOGKi5IAak4r8lcallGn8f?table=tblrUWZqZ6Y2viIu&view=vewh1Z71Tv',
+      },
+    ],
+  },
 ];
 ---
 
@@ -57,24 +79,26 @@ const projects = [
     {projects.map(({ id, name }) => <a href={`#${id}`}>{name}</a>)}
   </nav>
 
-  {projects.map(({ id, name, description, contribution, repository, caption, image, diagram: Diagram }) => (
+  {projects.map(({ id, name, description, contribution, links, caption, image, diagram: Diagram }) => (
     <article id={id} class="project-card" aria-labelledby={`${id}-title`}>
-      <div class="project-content">
+      <div class:list={['project-content', { 'project-content-with-figure': image || Diagram }]}>
         <div>
           <h2 id={`${id}-title`}>{name}</h2>
           <p>{description}</p>
           <p class="project-role">{contribution}</p>
         </div>
 
-        <figure class="project-figure">
-          {image && <Image {...image} sizes={imageSizes} />}
-          {Diagram && <Diagram />}
-          <figcaption>{caption}</figcaption>
-        </figure>
+        {(image || Diagram) && (
+          <figure class="project-figure">
+            {image && <Image {...image} sizes={imageSizes} />}
+            {Diagram && <Diagram />}
+            <figcaption>{caption}</figcaption>
+          </figure>
+        )}
       </div>
 
       <footer>
-        <a href={repository}>{name} on GitHub</a>
+        {links.map(({ label, href }) => <a href={href}>{label}</a>)}
       </footer>
     </article>
   ))}
@@ -123,7 +147,7 @@ const projects = [
   }
 
   @media (min-width: 54rem) {
-    .project-content {
+    .project-content-with-figure {
       grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
     }
   }
@@ -146,6 +170,9 @@ const projects = [
   }
 
   .project-card footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
     margin-top: 1.5rem;
     padding-top: 1rem;
     border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
